@@ -1,0 +1,15 @@
+# Protect sensitive files and internal directories from direct Apache HTTP access
+Options -Indexes
+
+<FilesMatch "(^\.(env|git|htaccess)|^server\.js$)">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|md|log|bat|json|example)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(websocket|database|scripts|tests|docs)/ - [F,L]
+</IfModule>
